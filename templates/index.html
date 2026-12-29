@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBook - Flight Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* HERO IMAGE */
+        .hero {
+            position: relative;
+            min-height: 510px;
+            background:
+                linear-gradient(90deg, rgba(5,22,45,.88), rgba(5,22,45,.35)),
+                url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 28px;
+            background: #ffffff;
+            color: #102b50;
+            padding: 14px 27px;
+            border-radius: 9px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        /* DESTINATION SECTION */
+        .destinations {
+            padding: 75px 8%;
+            background: #ffffff;
+        }
+
+        .destination-heading {
+            margin-bottom: 32px;
+        }
+
+        .destination-heading h2 {
+            font-size: 32px;
+            color: #102b50;
+        }
+
+        .destination-heading p {
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 270px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(16,43,80,.12);
+            cursor: pointer;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 23px;
+            background: linear-gradient(transparent 30%, rgba(0,0,0,.78));
+            color: white;
+        }
+
+        .destination-overlay h3 {
+            font-size: 24px;
+        }
+
+        .destination-overlay p {
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        /* FEATURE ICONS */
+        .feature-card {
+            transition: .25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-symbol {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            background: #eaf2ff;
+            color: #1769e0;
+            border-radius: 14px;
+            font-size: 25px;
+            margin: 0 auto 18px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 768px) {
+            .hero {
+                min-height: 400px;
+            }
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .destination-card {
+                height: 230px;
+            }
+
+            .destinations {
+                padding: 55px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">SkyBook<span>.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#booking">Book Flights</a>
+        <a href="#myBookings">My Bookings</a>
+        <a href="#admin">Admin</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">YOUR JOURNEY BEGINS HERE</p>
+
+        <h1>Explore the World<br>With <span>SkyBook.</span></h1>
+
+        <p class="hero-description">
+            Discover new destinations, find your perfect flight,
+            and make every journey memorable.
+        </p>
+
+        <a href="#booking" class="hero-btn">Explore Flights →</a>
+    </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+
+    <div class="destination-heading">
+        <p class="eyebrow">GET INSPIRED</p>
+        <h2>Explore Popular Destinations</h2>
+        <p>Discover beautiful places and plan your next adventure.</p>
+    </div>
+
+    <div class="destination-grid">
+
+        <div class="destination-card">
+            <img
+                src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=900&q=80"
+                alt="Mumbai skyline"
+                loading="lazy"
+            >
+            <div class="destination-overlay">
+                <h3>Mumbai</h3>
+                <p>The city that never sleeps</p>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img
+                src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=900&q=80"
+                alt="Delhi architecture"
+                loading="lazy"
+            >
+            <div class="destination-overlay">
+                <h3>Delhi</h3>
+                <p>History meets modern life</p>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img
+                src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80"
+                alt="Indian palace"
+                loading="lazy"
+            >
+            <div class="destination-overlay">
+                <h3>Jaipur</h3>
+                <p>Discover royal heritage</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FLIGHT SEARCH -->
+<section class="booking-section" id="booking">
+    <div class="booking-card">
+        <p class="eyebrow">FIND YOUR FLIGHT</p>
+        <h2>Search Flights</h2>
+
+        <form id="flightForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="source">FROM</label>
+                    <select id="source" required>
+                        <option value="">Select departure</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">TO</label>
+                    <select id="destination" required>
+                        <option value="">Select destination</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">DEPARTURE DATE</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passengers">PASSENGERS</label>
+                    <select id="passengers" required>
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="search-btn">Search Flights →</button>
+        </form>
+
+        <p id="message"></p>
+        <div id="flightResults"></div>
+    </div>
+</section>
+
+<!-- PASSENGER BOOKING FORM -->
+<section class="booking-section booking-panel" id="bookingSection">
+    <div class="booking-card">
+        <p class="eyebrow">COMPLETE YOUR JOURNEY</p>
+        <h2>Passenger Details</h2>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label for="passengerName">FULL NAME</label>
+                <input type="text" id="passengerName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="passengerEmail">EMAIL</label>
+                <input type="email" id="passengerEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="passengerPhone">PHONE</label>
+                <input type="tel" id="passengerPhone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bookingSeats">NUMBER OF SEATS</label>
+                <select id="bookingSeats">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+
+            <button type="submit" class="search-btn">Confirm Booking</button>
+        </form>
+
+        <p id="bookingMessage"></p>
+    </div>
+</section>
+
+<!-- BOOKING CONFIRMATION TICKET -->
+<section class="booking-section" id="ticketSection" style="display: none;">
+    <div class="booking-card" id="bookingTicket">
+
+        <p class="eyebrow">SKYBOOK BOARDING PASS</p>
+        <h2>Booking Confirmed!</h2>
+        <p>Your flight reservation has been successfully created.</p>
+
+        <div class="ticket-details">
+
+            <div class="ticket-row">
+                <span>BOOKING ID</span>
+                <strong id="ticketBookingId">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>PASSENGER NAME</span>
+                <strong id="ticketPassenger">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>EMAIL</span>
+                <strong id="ticketEmail">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>AIRLINE</span>
+                <strong id="ticketAirline">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>FLIGHT NUMBER</span>
+                <strong id="ticketFlightNumber">-</strong>
+            </div>
+
+            <div class="ticket-route">
+                <div>
+                    <span>FROM</span>
+                    <h3 id="ticketDepartureCity">-</h3>
+                </div>
+
+                <div class="ticket-arrow">✈</div>
+
+                <div>
+                    <span>TO</span>
+                    <h3 id="ticketArrivalCity">-</h3>
+                </div>
+            </div>
+
+            <div class="ticket-row">
+                <span>DEPARTURE</span>
+                <strong id="ticketDepartureTime">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>ARRIVAL</span>
+                <strong id="ticketArrivalTime">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>SEATS BOOKED</span>
+                <strong id="ticketSeats">-</strong>
+            </div>
+
+            <div class="ticket-row">
+                <span>TOTAL AMOUNT</span>
+                <strong id="ticketAmount">-</strong>
+            </div>
+
+            <div class="ticket-status">
+                <span>BOOKING STATUS</span>
+                <strong>CONFIRMED</strong>
+            </div>
+
+        </div>
+
+        <button type="button" class="search-btn" onclick="window.print()">
+            Print Ticket
+        </button>
+
+        <p class="ticket-note">
+            Thank you for choosing SkyBook. Have a pleasant journey!
+        </p>
+
+    </div>
+</section>
+
+<!-- MY BOOKINGS -->
+<section class="my-bookings-section" id="myBookings">
+    <div class="my-bookings-card">
+        <p class="eyebrow">YOUR RESERVATIONS</p>
+        <h2>My Bookings</h2>
+        <p>Enter your email address to view your flight reservations.</p>
+
+        <form id="myBookingsForm">
+            <div class="form-group">
+                <label for="lookupEmail">EMAIL ADDRESS</label>
+                <input type="email" id="lookupEmail"
+                       placeholder="Enter your booking email" required>
+            </div>
+
+            <button type="submit" class="search-btn">Find My Bookings</button>
+        </form>
+
+        <p id="myBookingsMessage"></p>
+        <div id="myBookingsResults"></div>
+    </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="admin-section" id="admin">
+    <div class="admin-container">
+
+        <p class="eyebrow">MANAGE YOUR AIRLINE</p>
+        <h2>Admin Dashboard</h2>
+        <p>Manage flights and monitor passenger reservations.</p>
+
+        <div class="admin-actions">
+            <button type="button" class="search-btn" id="loadFlightsBtn">
+                View All Flights
+            </button>
+
+            <button type="button" class="search-btn" id="loadBookingsBtn">
+                View All Bookings
+            </button>
+        </div>
+
+        <div id="adminMessage"></div>
+        <div id="adminResults"></div>
+
+        <div class="admin-form-card">
+            <p class="eyebrow">FLIGHT MANAGEMENT</p>
+            <h2>Add New Flight</h2>
+
+            <form id="addFlightForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="airline">AIRLINE NAME</label>
+                        <input type="text" id="airline"
+                               placeholder="Example: IndiGo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="flightNumber">FLIGHT NUMBER</label>
+                        <input type="text" id="flightNumber"
+                               placeholder="Example: 6E707" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departureCity">FROM</label>
+                        <select id="departureCity" required>
+                            <option value="">Select city</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="arrivalCity">TO</label>
+                        <select id="arrivalCity" required>
+                            <option value="">Select city</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departureTime">DEPARTURE DATE & TIME</label>
+                        <input type="datetime-local" id="departureTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="arrivalTime">ARRIVAL DATE & TIME</label>
+                        <input type="datetime-local" id="arrivalTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticketPrice">TICKET PRICE (₹)</label>
+                        <input type="number" id="ticketPrice"
+                               min="1" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="totalSeats">TOTAL SEATS</label>
+                        <input type="number" id="totalSeats"
+                               min="1" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="search-btn">Add Flight</button>
+            </form>
+
+            <p id="addFlightMessage"></p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="features" id="services">
+    <div class="section-heading">
+        <p class="eyebrow">WHY SKYBOOK</p>
+        <h2>Travel Made Simple</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-symbol">✈</div>
+            <h3>Easy Booking</h3>
+            <p>Search and reserve flights with a simple process.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-symbol">▣</div>
+            <h3>Manage Trips</h3>
+            <p>View and manage your reservations in one place.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-symbol">✓</div>
+            <h3>Simple Experience</h3>
+            <p>A convenient platform for managing your travel plans.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+    <h2>SkyBook.</h2>
+    <p>Your journey begins with us.</p>
+    <p>© 2026 SkyBook Flight Booking System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+
+/* =========================================
+   SKYBOOK - COMPLETE WEBSITE STYLING
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1769e0;
+    --primary-dark: #1053b7;
+    --navy: #102b50;
+    --navy-light: #193e6c;
+    --text: #1c2d45;
+    --muted: #718096;
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --border: #e1e8f2;
+    --success: #16865c;
+    --danger: #d94343;
+    --shadow: 0 10px 35px rgba(16, 43, 80, 0.07);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(16, 43, 80, 0.06);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 850;
+    color: var(--navy);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #52647c;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: var(--primary);
+    color: white;
+    padding: 11px 21px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.nav-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 25%, rgba(76, 153, 255, 0.25), transparent 30%),
+        linear-gradient(120deg, #102b50 0%, #174b91 55%, #1769e0 100%);
+    color: white;
+    padding: 110px 8%;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+}
+
+.hero .eyebrow {
+    color: #a9d0ff;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin-bottom: 22px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #8fc4ff;
+}
+
+.hero-description {
+    color: #d6e5f7;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.hero a {
+    display: inline-block;
+    margin-top: 25px;
+    background: white;
+    color: var(--navy);
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.hero a:hover {
+    background: #eaf2ff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   GENERAL SECTION STYLING
+   ========================================= */
+
+.booking-section,
+.features,
+.my-bookings-section,
+.admin-section {
+    padding: 65px 8%;
+}
+
+.booking-card,
+.my-bookings-card,
+.admin-container {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 35px;
+    box-shadow: var(--shadow);
+}
+
+section h2 {
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+section > p {
+    color: var(--muted);
+}
+
+/* =========================================
+   FLIGHT SEARCH
+   ========================================= */
+
+.booking-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.booking-heading h2 {
+    font-size: 27px;
+}
+
+.flight-icon {
+    font-size: 36px;
+    color: var(--primary);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    color: #52647c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fbfcff;
+    color: var(--navy);
+    transition: 0.2s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #a9c5ed;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.1);
+}
+
+.search-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    transition: 0.2s ease;
+    margin-top: 8px;
+}
+
+.search-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(23, 105, 224, 0.2);
+}
+
+.message {
+    margin-top: 17px;
+    color: var(--primary);
+    font-weight: 650;
+}
+
+/* =========================================
+   FLIGHT RESULTS
+   ========================================= */
+
+.flight-results {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.flight-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 4px 15px rgba(16, 43, 80, 0.035);
+    transition: 0.2s ease;
+}
+
+.flight-card:hover {
+    border-color: #a9c5ed;
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.flight-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.flight-card p {
+    color: var(--muted);
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.flight-price {
+    font-size: 22px;
+    font-weight: 850;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.flight-card .book-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.flight-card .book-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PASSENGER BOOKING FORM
+   ========================================= */
+
+.booking-panel {
+    display: none;
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.booking-panel h2 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.booking-panel > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.booking-panel .form-group {
+    margin-bottom: 19px;
+}
+
+.booking-panel input,
+.booking-panel select {
+    width: 100%;
+}
+
+#bookingMessage {
+    margin-top: 15px;
+    color: var(--primary);
+    font-weight: 650;
+}
+
+/* =========================================
+   BOOKING CONFIRMATION TICKET
+   ========================================= */
+
+#ticketSection {
+    padding: 55px 8%;
+}
+
+#ticketSection h2 {
+    margin-bottom: 22px;
+}
+
+#bookingTicket {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.ticket-details {
+    padding: 30px;
+}
+
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.ticket-row strong {
+    color: var(--navy);
+}
+
+.ticket-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.ticket-status {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: #e3f6ed;
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ticket-note {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1f6ff;
+    border-radius: 10px;
+    color: #52647c;
+    font-size: 13px;
+}
+
+#ticketSection button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-weight: 750;
+}
+
+#ticketSection button:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   MY BOOKINGS
+   ========================================= */
+
+.my-bookings-section {
+    padding-top: 55px;
+}
+
+.my-bookings-section .eyebrow,
+.admin-section .eyebrow {
+    margin-bottom: 8px;
+}
+
+.my-bookings-section h2,
+.admin-section h2 {
+    margin-bottom: 8px;
+}
+
+.my-bookings-section p,
+.admin-section p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.my-bookings-card {
+    max-width: 100%;
+}
+
+#myBookingsForm {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#myBookingsForm .form-group {
+    flex: 1;
+    min-width: 220px;
+    margin: 0;
+}
+
+#myBookingsForm button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 23px;
+    font-weight: 750;
+    min-height: 48px;
+}
+
+#myBookingsForm button:hover {
+    background: var(--primary-dark);
+}
+
+#myBookingsMessage {
+    margin-top: 15px;
+    color: var(--primary);
+    font-weight: 650;
+}
+
+#myBookingsResults {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+/* =========================================
+   ADMIN DASHBOARD
+   ========================================= */
+
+.admin-section {
+    padding-top: 35px;
+}
+
+.admin-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-actions button,
+.admin-container button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-weight: 750;
+    transition: 0.2s ease;
+}
+
+.admin-actions button:hover,
+.admin-container button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.admin-form-card {
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 27px;
+}
+
+.admin-form-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#addFlightForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+}
+
+#addFlightForm button {
+    justify-self: start;
+    align-self: center;
+    margin-bottom: 19px;
+}
+
+#addFlightMessage {
+    margin-top: 12px;
+    font-weight: 650;
+}
+
+/* =========================================
+   TABLES - BOOKINGS AND ADMIN RESULTS
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+thead {
+    background: #edf4ff;
+    color: var(--navy);
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+td {
+    color: #52647c;
+}
+
+tbody tr:hover {
+    background: #f7faff;
+}
+
+td button {
+    border: none;
+    background: var(--danger);
+    color: white;
+    border-radius: 7px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+td button:hover {
+    background: #b92f2f;
+}
+
+/* =========================================
+   SERVICES / FEATURES
+   ========================================= */
+
+.features {
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(16, 43, 80, 0.04);
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    font-size: 34px;
+    color: var(--primary);
+    margin-bottom: 17px;
+}
+
+.feature-card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+    background: #10203b;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 20px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+footer p {
+    color: #c4d2e6;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 17px 5%;
+    }
+
+    .booking-section,
+    .features,
+    .my-bookings-section,
+    .admin-section,
+    #ticketSection {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero {
+        padding: 85px 6%;
+    }
+
+    .booking-card,
+    .my-bookings-card,
+    .admin-container {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .form-grid,
+    #addFlightForm {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-card {
+        padding: 23px;
+    }
+
+    .flight-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .flight-price {
+        font-size: 21px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-panel {
+        padding: 23px;
+    }
+
+    .ticket-details {
+        padding: 20px;
+    }
+
+    #myBookingsForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #myBookingsForm .form-group {
+        width: 100%;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .admin-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .booking-heading h2 {
+        font-size: 22px;
+    }
+
+    .ticket-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .ticket-route {
+        font-size: 15px;
+    }
+
+    .booking-card,
+    .my-bookings-card,
+    .admin-container {
+        padding: 19px;
+    }
+}
+
+/* =========================================
+   PRINT ONLY THE CONFIRMATION TICKET
+   ========================================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #ticketSection,
+    #ticketSection * {
+        visibility: visible !important;
+    }
+
+    #ticketSection {
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+    #bookingTicket {
+        width: 100% !important;
+        max-width: none !important;
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+    }
+
+    #ticketSection button {
+        display: none !important;
+    }
+}
